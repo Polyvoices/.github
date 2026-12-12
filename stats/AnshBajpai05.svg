@@ -8,6 +8,6 @@
 <rect x="0.5" y="0.5" rx="4.5" width="466" height="143" fill="#151515" stroke="#e4e2e2"/>
 <text x="25" y="35" class="title">Ansh Bajpai (AB05) in Polyvoices</text>
 <text x="25" y="55" class="note">Private repositories included · totals only</text>
-<g transform="translate(25,82)"><circle cx="6" cy="-5" r="4" fill="#79ff97"/><text x="22" y="0" class="stat">Commits:</text><text x="300" y="0" class="stat value">294</text></g>
+<g transform="translate(25,82)"><circle cx="6" cy="-5" r="4" fill="#79ff97"/><text x="22" y="0" class="stat">Commits:</text><text x="300" y="0" class="stat value">295</text></g>
 <g transform="translate(25,107)"><circle cx="6" cy="-5" r="4" fill="#79ff97"/><text x="22" y="0" class="stat">Repositories contributed to:</text><text x="300" y="0" class="stat value">23</text></g>
 </svg>
