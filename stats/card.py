@@ -7,7 +7,8 @@ logs of a public repo are public).
 
     STATS_TOKEN  fine-grained token for this org, read-only (Contents, Pull requests, Metadata)
     ORG          organization (default: owner of the repo running this)
-    USERS        logins, comma-separated; one card each: stats/<login>.svg
+    USERS        logins, comma-separated; one card each: stats/<login>.svg, and the
+                 same totals as stats/<login>.json for the profile's combined card
 """
 
 from __future__ import annotations
@@ -140,6 +141,9 @@ def main() -> int:
             print(f"stats: {user}: {err}; card left as it was")
             return 1
         (OUT / f"{user}.svg").write_text(svg(f"{name} in {org}", rows), encoding="utf-8")
+        keys = ("commits", "prs", "prs_merged", "reviews", "issues", "repos")
+        totals = {"org": org, "user": user, **{k: v for k, (_, v) in zip(keys, rows)}}
+        (OUT / f"{user}.json").write_text(json.dumps(totals, indent=2) + "\n", encoding="utf-8")
         print(f"stats: {user}: " + ", ".join(f"{label.lower()} {value}" for label, value in rows))
     return 0
 
