@@ -1,0 +1,42 @@
+# Daily card of each listed member's work in this organization, private repos
+# included, saved as stats/<login>.svg for profile READMEs.
+#
+# This repo is public, so: the token is read-only and limited to this org; our
+# own script (stats/card.py) prints and draws totals only, never repo names; the
+# workflow runs on a schedule or by hand, never for pull requests, so forks can't
+# reach the secret; the only write is the built-in token committing stats/.
+name: Member stats
+
+on:
+  schedule:
+    - cron: "0 1 * * *" # daily, 06:30 IST
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: member-stats
+  cancel-in-progress: true
+
+jobs:
+  stats:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Draw the cards
+        env:
+          STATS_TOKEN: ${{ secrets.STATS_TOKEN }}
+          USERS: AnshBajpai05
+        run: python3 stats/card.py
+
+      - name: Save them if the numbers changed
+        run: |
+          git add stats/*.svg
+          if git diff --cached --quiet; then echo "no change"; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -q -m "Member stats for $(date -u +%F)"
+          git push -q
