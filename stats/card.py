@@ -33,7 +33,7 @@ class Failed(Exception):
     pass
 
 
-def get(path: str, token: str) -> dict:
+def get(path: str, token: str):
     req = urllib.request.Request(
         API + path,
         headers={
@@ -66,16 +66,20 @@ def count(query: str, token: str, kind: str = "issues") -> int:
 
 
 def repos_with_commits(user: str, org: str, token: str) -> int:
-    """Distinct repos holding the user's commits (search sees default branches, first 1000 commits)."""
-    repos: set[str] = set()
+    """Repos whose default branch has a commit by the user: one plain request per repo, so exact."""
+    found = 0
     for page in range(1, 11):
-        time.sleep(2.5)
-        q = urllib.parse.quote(f"author:{user} org:{org}")
-        items = get(f"/search/commits?q={q}&per_page=100&page={page}", token)["items"]
-        repos.update(i["repository"]["full_name"] for i in items)
-        if len(items) < 100:
+        repos = get(f"/orgs/{org}/repos?type=all&per_page=100&page={page}", token)
+        for repo in repos:
+            try:
+                if get(f"/repos/{org}/{repo['name']}/commits?author={user}&per_page=1", token):
+                    found += 1
+            except Failed as err:
+                if str(err) != "HTTP 409":  # 409: empty repository
+                    raise
+        if len(repos) < 100:
             break
-    return len(repos)
+    return found
 
 
 def stats(user: str, org: str, token: str) -> list[tuple[str, int]]:
