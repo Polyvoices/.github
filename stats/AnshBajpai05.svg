@@ -1,19 +1,13 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="467" height="294" viewBox="0 0 467 294" role="img" aria-label="Ansh Bajpai (AB05) in Polyvoices">
+<svg xmlns="http://www.w3.org/2000/svg" width="467" height="144" viewBox="0 0 467 144" role="img" aria-label="Ansh Bajpai (AB05) in Polyvoices">
 <style>
 .title { font: 600 18px 'Segoe UI', Ubuntu, Sans-Serif; fill: #ffffff; }
 .note { font: 400 12px 'Segoe UI', Ubuntu, Sans-Serif; fill: #9f9f9f; }
 .stat { font: 600 14px 'Segoe UI', Ubuntu, 'Helvetica Neue', Sans-Serif; fill: #9f9f9f; }
 .value { fill: #ffffff; }
 </style>
-<rect x="0.5" y="0.5" rx="4.5" width="466" height="293" fill="#151515" stroke="#e4e2e2"/>
+<rect x="0.5" y="0.5" rx="4.5" width="466" height="143" fill="#151515" stroke="#e4e2e2"/>
 <text x="25" y="35" class="title">Ansh Bajpai (AB05) in Polyvoices</text>
 <text x="25" y="55" class="note">Private repositories included · totals only</text>
 <g transform="translate(25,82)"><circle cx="6" cy="-5" r="4" fill="#79ff97"/><text x="22" y="0" class="stat">Commits:</text><text x="300" y="0" class="stat value">1.2k</text></g>
 <g transform="translate(25,107)"><circle cx="6" cy="-5" r="4" fill="#79ff97"/><text x="22" y="0" class="stat">Repositories contributed to:</text><text x="300" y="0" class="stat value">25</text></g>
-<g transform="translate(25,132)"><circle cx="6" cy="-5" r="4" fill="#79ff97"/><text x="22" y="0" class="stat">Lines added:</text><text x="300" y="0" class="stat value">160.9k</text></g>
-<g transform="translate(25,157)"><circle cx="6" cy="-5" r="4" fill="#79ff97"/><text x="22" y="0" class="stat">Lines removed:</text><text x="300" y="0" class="stat value">16.2k</text></g>
-<g transform="translate(25,182)"><circle cx="6" cy="-5" r="4" fill="#79ff97"/><text x="22" y="0" class="stat">Active days:</text><text x="300" y="0" class="stat value">11</text></g>
-<g transform="translate(25,207)"><circle cx="6" cy="-5" r="4" fill="#79ff97"/><text x="22" y="0" class="stat">Longest streak:</text><text x="300" y="0" class="stat value">5 days</text></g>
-<g transform="translate(25,232)"><circle cx="6" cy="-5" r="4" fill="#79ff97"/><text x="22" y="0" class="stat">Most commits in a day:</text><text x="300" y="0" class="stat value">530</text></g>
-<g transform="translate(25,257)"><circle cx="6" cy="-5" r="4" fill="#79ff97"/><text x="22" y="0" class="stat">First commit:</text><text x="300" y="0" class="stat value">Dec 2026</text></g>
 </svg>
